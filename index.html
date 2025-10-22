@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>medi-online — Your Health, Anytime, Anywhere</title>
+  <link rel="stylesheet" href="styles.css"><!-- Your external CSS -->
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; color:#222;}
+    .container {max-width: 1100px; margin:0 auto; padding: 2em;}
+    .header, .footer {background:#e5f3fd; padding:1em 0;}
+    .main-cta {display:flex; flex-direction:column; align-items:center;}
+    .cta-buttons {margin: 1.5em 0;}
+    .cta-buttons button {margin:0 1em 1em 0; padding:0.7em 2em; font-size:1.15em; border:none; border-radius:5px; cursor:pointer;}
+    .cta-primary {background:#2296f3; color:#fff;}
+    .cta-secondary {background:#fff; color:#2296f3; border:2px solid #2296f3;}
+    .benefits, .steps, .quick-access, .testimonials, .blog-feed {margin:2.5em 0;}
+    .quick-access {display:flex; flex-wrap:wrap; gap:2em;}
+    .quick-card {flex:1 1 200px; background:#f8f9fa; border-radius:8px; padding:1.2em; text-align:center;}
+    .quick-card svg {width:32px; height:32px; margin-bottom:0.7em;}
+    .benefits ul, .steps ol {padding-left:1.4em;}
+    .steps {background:#f3fafe; border-radius:8px; padding:1em;}
+    .testimonials blockquote {font-style:italic; border-left:4px solid #2296f3; margin:0;padding:1em;}
+    .testimonials cite {display:block; margin-top:0.5em; font-size:0.97em; color:#555;}
+    .blog-feed article {margin-bottom:1em;}
+    .footer {text-align:center; font-size:0.96em;}
+    @media (max-width:700px) {
+      .quick-access {flex-direction:column; gap:1em;}
+      .container {padding:1em;}
+    }
+  </style>
+</head>
+  <script>
+  // Fade-in sections when scrolled into view
+  function onEntry(entry) {
+    entry.forEach(change => {
+      if (change.isIntersecting) {
+        change.target.classList.add('visible');
+      }
+    });
+  }
+
+  let options = { threshold: [0.1] };
+  let observer = new IntersectionObserver(onEntry, options);
+  let elements = document.querySelectorAll('.fade-in');
+  elements.forEach(el => observer.observe(el));
+</script>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;">
+      <img id="header_logo" src="https://www.shutterstock.com/image-vector/medical-online-vector-logo-template-260nw-1914232912.jpg" alt="Medionline logo"/>
+      <nav>
+        <a href="index.html">Home</a> |
+        <a href="services.html">Services</a> |
+        <a href="#">Book an Appointment</a> |
+        <a href="#">Patient Portal</a> |
+        <a href="#">Health Resources</a> |
+        <a href="#">Contact</a>
+      </nav>
+      <button class="cta-secondary">Login/Register</button>
+    </div>
+  </header>
+
+  <!-- Main Hero Section -->
+  <section class="main-cta container">
+    <img class="img1" src="https://www.shutterstock.com/image-photo/healthcare-worker-talking-patient-through-600nw-2446150243.jpg" alt="A doctor on video call with a patient"  style="width:300px;height:200px;"/>
+    <h1>Welcome to medi-online Your Health, Anytime, Anywhere</h1>
+    <p style="font-size:1.25em;max-width:700px;">
+      At <strong>medi-online</strong>, we are dedicated to bringing expert healthcare directly to you no matter where you are.
+      With just a few clicks, connect with certified doctors anytime, from the comfort and safety of your home.
+    </p>
+    <div class="cta-buttons">
+      <button class="cta-primary">Book an Appointment</button>
+      <button class="cta-secondary">Explore Our Services</button>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits container">
+    <h2>Why choose medi-online?</h2>
+    <ul>
+      <li><strong>24/7 Access to Care:</strong> Talk to licensed healthcare providers whenever you need, day or night.</li>
+      <li><strong>Secure & Private:</strong> Your health information is protected with the highest standards of privacy and security.</li>
+      <li><strong>Personalized Treatment:</strong> Receive care plans tailored specifically to your health needs.</li>
+      <li><strong>Effortless Prescriptions:</strong> Get medications delivered fast, with easy refill management.</li>
+    </ul>
+  </section>
+
+  <!-- How it Works -->
+  <section class="steps container">
+    <h2>How Medi-Online Works</h2>
+    <ol>
+      <li>Register quickly and create your secure profile.</li>
+      <li>Book your appointment online choose video or phone consultation.</li>
+      <li>Connect with healthcare professionals via encrypted video calls.</li>
+      <li>Get prescriptions, lab orders, and follow-up care promptly.</li>
+    </ol>
+  </section>
+
+  <!-- Quick Access (with Icons) -->
+  <section class="quick-access container">
+    <div class="quick-card">
+      <!-- Search icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+      <div>Find a Doctor</div>
+    </div>
+    <div class="quick-card">
+      <!-- Calendar + video icon (composed) -->
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
+      <path d="M0 15V13h16v2a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/>
+      <circle cx="12" cy="8" r="2"/></svg>
+      <div>Book a Telehealth Visit</div>
+    </div>
+    <div class="quick-card">
+      <!-- Folder with lock icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M9.828 3h3.982a2 2 0 0 1 1.992 2.181L15.792 11H1.208L.531 5.181A2 2 0 0 1 2.525 3H7.53L9.828 3z"/>
+        <rect x="7" y="7" width="2" height="4" fill="#fff"/>
+        <circle cx="8" cy="6" r="1" fill="#fff"/>
+      </svg>
+      <div>Access Your Health Records</div>
+    </div>
+    <div class="quick-card">
+      <!-- Open book icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M1 2.828c0-.94.842-1.828 2.5-1.828S6 1.888 6 2.828V13.17c0 .94-.842 1.83-2.5 1.83S1 14.11 1 13.17V2.83zm13 0c0-.94-.842-1.828-2.5-1.828s-2.5.888-2.5 1.828V13.17c0 .94.842 1.83 2.5 1.83S14 14.11 14 13.17V2.83z"/></svg>
+      <div>Explore Health Resources</div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials container">
+    <h2>What Our Patients Say</h2>
+    <blockquote>
+      “medi-online made it so easy to talk to my doctor without leaving home. The appointment was quick, the doctor was attentive, and I got my prescription the same day!”
+      <cite>&mdash; Sarah K.</cite>
+    </blockquote>
+    <blockquote>
+      “I love the convenience and security of this platform. It’s healthcare that fits into my busy life.”
+      <cite>&mdash; David M.</cite>
+    </blockquote>
+  </section>
+
+  <!-- Latest Health Tips & News -->
+  <section class="blog-feed container">
+    <h2>Latest Health Tips & News</h2>
+    <article>
+      <h3>Staying Healthy During Flu Season</h3>
+      <p>Learn how to protect yourself and your family.</p>
+    </article>
+    <article>
+      <h3>Managing Stress with Telehealth</h3>
+      <p>Expert tips for mental wellness from home.</p>
+    </article>
+    <article>
+      <h3>Ask the Doctor: COVID-19 Vaccine FAQs</h3>
+      <p>Get answers from trusted healthcare providers.</p>
+    </article>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div>Contact us | Privacy Policy | Terms of Service | Follow us on social media</div>
+    <p>&copy; 2025 Eniola Tobi Omoniyi. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
+
